@@ -101,8 +101,6 @@ Replace or supplement patched-conics SOI switching with true continuous gravitat
     `a_total = a_earth(r_earth) + a_moon(r_moon) + a_thrust + a_drag`
   - Remove the hard SOI cutoff (no sudden gravity jump when crossing `moon_soi`).
   - Keep a `reference_body` (nearest/dominant body) purely for **HUD display** (altitude, relative speed, local ground collision, and atmosphere check).
-- [ ] **Higher-Order Symplectic Integrator** *(Medium — 3/5)*:
-  - Upgrade `PhysicsEngine.tick` from 1st-order Semi-Implicit Euler to **Velocity Verlet** or **RK4** so multi-body trajectories, Lagrange points (L1–L5), lunar transfer captures, and high time-warp steps stay energy-accurate without drifting.
 - [ ] **No-SOI Trajectory Predictor** *(Medium — 3.5/5)*:
   - Analytical Keplerian conics (`_predict_keplerian`) assume strict 2-body motion and cannot predict multi-body transfers accurately.
   - Upgrade `_predict_trajectory` to advance **both** the predicted vessel and the Moon's analytic position at each step using the combined Earth + Moon gravity, with adaptive step size (smaller steps near Earth/Moon surfaces, larger steps in cislunar space).
